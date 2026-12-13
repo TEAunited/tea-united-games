@@ -16,7 +16,7 @@ function levelFor(g){return g>=200?5:g>=150?4:g>=100?3:g>=50?2:1;}
 function saveData(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(_){}}
 const roster={franco:{name:'FRANCO',number:9,role:'Delantero',sprite:'franco-sprite.png'},felipe:{name:'FELIPE',number:10,role:'Delantero',sprite:'felipe-sprite.png'},miguel:{name:'MIGUEL',number:1,role:'Arquero',sprite:'miguel-sprite.png'},lukas:{name:'LUKAS',number:7,role:'Jugador',sprite:'lukas-sprite.png'},andres:{name:'ANDRÉS',number:22,role:'Jugador',sprite:'andres-sprite.png'}};
 const sprites={};Object.entries(roster).forEach(([id,p])=>{const im=new Image();im.src=p.sprite;sprites[id]=im;});
-let selected='franco',player={...roster.franco},customSaved=false,customNumber=10,skin='#f0c5a3',hair='#211a18';
+let selected='franco',player={...roster.franco},customSaved=false,customPlayer=null,customNumber=10,skin='#f0c5a3',hair='#211a18';
 let chosenLevel=1,round=0,roundGoals=0,shotDone=false,direction='center',shot=null,raf=0,lastFrame=0,idleTime=0;
 const canvas=$('pitch'),ctx=canvas.getContext('2d'),W=1200,H=680;
 function show(id){['home','select','game','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo({top:0,behavior:'smooth'});if(id==='home')updateProgress();}
@@ -24,11 +24,55 @@ function updateProgress(){const g=save.careerGoals,l=levelFor(g);$('homeGoals').
 function updateStadiumUI(){const st=stadiums[chosenLevel-1];$('pitchLabel').textContent=`NIVEL ${chosenLevel} · ${st.name}`;}
 function updateCustomPreview(){const c=$('customPreview').getContext('2d');drawAvatar(c,skin,hair,customNumber,1);$('numberShown').textContent=customNumber;}
 function drawAvatar(c,s,h,n,scale=1){c.clearRect(0,0,128,224);c.imageSmoothingEnabled=false;const r=(x,y,w,hg,col)=>{c.fillStyle=col;c.fillRect(x,y,w,hg);};r(37,8,54,54,h);r(42,13,44,45,s);r(39,9,50,18,h);r(39,17,8,24,h);r(81,17,8,24,h);r(52,34,6,5,'#211a18');r(72,34,6,5,'#211a18');r(58,47,14,4,'#7b4031');r(56,56,16,12,s);r(29,69,70,65,'#a20f2b');r(22,75,13,39,'#a20f2b');r(93,75,13,39,'#a20f2b');r(29,69,70,6,'#edbd4e');r(35,134,25,39,'#171719');r(68,134,25,39,'#171719');r(37,170,21,31,'#a91a32');r(70,170,21,31,'#a91a32');r(31,199,30,11,'#171719');r(68,199,30,11,'#171719');c.fillStyle='#fff0ce';c.font='bold 10px monospace';c.textAlign='center';c.fillText(String(n).slice(0,2),64,101);}
-function selectPlayer(id){selected=id;document.querySelectorAll('.player-card').forEach(b=>b.classList.toggle('selected',b.dataset.player===id));if(id==='custom'){$('selectedDescription').textContent=customSaved?`${player.name} · Personalizado · #${player.number}`:'Crea y guarda tu jugador personalizado';return;}player={...roster[id]};$('selectedDescription').textContent=`${player.name} · ${player.role} · #${player.number}`;}
-$('goSelect').onclick=()=>{updateProgress();show('select');};$('brandHome').onclick=e=>{e.preventDefault();show('home');};document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(b.dataset.back));document.querySelectorAll('.player-card').forEach(b=>b.onclick=()=>selectPlayer(b.dataset.player));
+function selectPlayer(id){
+  if(id!=='custom'&&!roster[id])return;
+  selected=id;
+  document.querySelectorAll('.player-card').forEach(b=>{
+    const active=b.dataset.player===id;
+    b.classList.toggle('selected',active);
+    b.setAttribute('aria-pressed',active?'true':'false');
+  });
+  if(id==='custom'){
+    if(customSaved&&customPlayer) player={...customPlayer};
+    else player={name:'',number:customNumber,role:'Personalizado',sprite:null,skin,hair,custom:true};
+    $('selectedDescription').textContent=customSaved
+      ? `${player.name} · Personalizado · #${player.number}`
+      : 'PERSONALIZADO · Completa los datos y pulsa GUARDAR PERSONALIZADO.';
+    return;
+  }
+  player={...roster[id]};
+  $('selectedDescription').textContent=`${player.name} · ${player.role} · #${player.number}`;
+}
+$('goSelect').addEventListener('click',()=>{updateProgress();show('select');});
+$('brandHome').addEventListener('click',e=>{e.preventDefault();show('home');});
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.back)));
+
+/* Selección robusta: delegación de eventos para ratón, toque y pulsación móvil. */
+document.addEventListener('click',e=>{
+  const card=e.target.closest('.player-card[data-player]');
+  if(!card)return;
+  e.preventDefault();
+  e.stopPropagation();
+  selectPlayer(card.dataset.player);
+  if(card.dataset.player==='custom'){
+    $('selectedDescription').textContent=customSaved
+      ? `${player.name} · Personalizado · #${player.number}`
+      : 'PERSONALIZADO · Completa los datos y pulsa GUARDAR PERSONALIZADO.';
+    setTimeout(()=>$('customName').focus({preventScroll:true}),80);
+  }
+});
+
 $('numberDown').onclick=()=>{customNumber=(customNumber+99)%100;updateCustomPreview();};$('numberUp').onclick=()=>{customNumber=(customNumber+1)%100;updateCustomPreview();};document.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{skin=b.dataset.skin;document.querySelectorAll('[data-skin]').forEach(x=>x.classList.toggle('active',x===b));updateCustomPreview();});document.querySelectorAll('[data-hair]').forEach(b=>b.onclick=()=>{hair=b.dataset.hair;document.querySelectorAll('[data-hair]').forEach(x=>x.classList.toggle('active',x===b));updateCustomPreview();});
-$('saveCustom').onclick=()=>{const name=$('customName').value.trim();if(!name){alert('Escribe el nombre de tu jugador.');return;}player={name:name.toUpperCase().slice(0,14),number:customNumber,role:'Personalizado',sprite:null,skin,hair,custom:true};customSaved=true;selected='custom';document.querySelectorAll('.player-card').forEach(b=>b.classList.toggle('selected',b.dataset.player==='custom'));$('selectedDescription').textContent=`${player.name} · Personalizado · #${player.number}`;};
-$('startGame').onclick=()=>{if(selected==='custom'&&!customSaved){alert('Primero guarda tu jugador personalizado.');return;}round=0;roundGoals=0;shotDone=false;shot=null;direction='center';$('gamePlayer').textContent=`${player.name} #${player.number}`;$('roundGoals').textContent='0';$('shotCount').textContent='1 / 5';$('power').value=70;$('powerValue').textContent='70%';$('shotMessage').textContent='Elige dirección y potencia. ¡Vamos!';$('shoot').classList.remove('hidden');$('nextShot').classList.add('hidden');$('finishRound').classList.add('hidden');document.querySelectorAll('[data-dir]').forEach(b=>b.classList.toggle('active',b.dataset.dir==='center'));chosenLevel=levelFor(save.careerGoals);updateStadiumUI();updateProgress();show('game');startIdle();};
+$('saveCustom').onclick=()=>{const name=$('customName').value.trim();if(!name){alert('Escribe el nombre de tu jugador.');return;}player={name:name.toUpperCase().slice(0,14),number:customNumber,role:'Personalizado',sprite:null,skin,hair,custom:true};customPlayer={...player};customSaved=true;selected='custom';document.querySelectorAll('.player-card').forEach(b=>b.classList.toggle('selected',b.dataset.player==='custom'));$('selectedDescription').textContent=`${player.name} · Personalizado · #${player.number}`;};
+$('startGame').addEventListener('click',()=>{
+  if(selected==='custom'&&!customSaved){
+    $('selectedDescription').textContent='Primero completa el nombre y pulsa GUARDAR PERSONALIZADO.';
+    $('customName').focus({preventScroll:true});
+    return;
+  }
+  if(!player||!player.name){$('selectedDescription').textContent='Selecciona un jugador antes de continuar.';return;}
+  round=0;roundGoals=0;shotDone=false;shot=null;direction='center';$('gamePlayer').textContent=`${player.name} #${player.number}`;$('roundGoals').textContent='0';$('shotCount').textContent='1 / 5';$('power').value=70;$('powerValue').textContent='70%';$('shotMessage').textContent='Elige dirección y potencia. ¡Vamos!';$('shoot').classList.remove('hidden');$('nextShot').classList.add('hidden');$('finishRound').classList.add('hidden');document.querySelectorAll('[data-dir]').forEach(b=>b.classList.toggle('active',b.dataset.dir==='center'));chosenLevel=levelFor(save.careerGoals);updateStadiumUI();updateProgress();show('game');startIdle();
+});
 $('quitGame').onclick=()=>{cancelAnimationFrame(raf);show('home');};$('power').oninput=()=>{$('powerValue').textContent=$('power').value+'%';};document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{if(shotDone)return;direction=b.dataset.dir;document.querySelectorAll('[data-dir]').forEach(x=>x.classList.toggle('active',x===b));});$('shoot').onclick=shoot;
 $('nextShot').onclick=()=>{round++;shotDone=false;shot=null;$('shotCount').textContent=(round+1)+' / 5';$('shoot').classList.remove('hidden');$('nextShot').classList.add('hidden');$('shotMessage').textContent=`Penal ${round+1} de 5. ¡Concéntrate!`;startIdle();};$('finishRound').onclick=finish;$('playAgain').onclick=()=>{show('select');};$('resultHome').onclick=()=>show('home');
 $('fullscreen').onclick=async()=>{const el=$('game');try{if(!document.fullscreenElement)await el.requestFullscreen();else await document.exitFullscreen();}catch(_){$('shotMessage').textContent='La pantalla completa no está disponible en este navegador.';}};
