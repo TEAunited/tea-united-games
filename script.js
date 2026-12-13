@@ -1,22 +1,36 @@
-
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("TEA United Games iniciado correctamente.");
-
-  const games = {
-    penalties: {
-      name: "Penales TEA",
-      status: "coming-soon"
-    }
-  };
-
-  // Preparación de los minijuegos
-  window.TEAGames = {
-    games,
-
-    showMessage(message) {
-      console.log("[TEA GAMES]", message);
-    }
-  };
-
-  window.TEAGames.showMessage("Portal listo para jugar.");
-});
+(() => {
+const $=id=>document.getElementById(id);const storeKey='teaPenalesSave_v1';
+const defaults={careerGoals:0,level:1};let save={...defaults};try{save={...save,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch(e){}
+const roster={franco:{name:'FRANCO',number:9,role:'Delantero de TEA United',portrait:'franco.png',skin:'#d99a70',hair:'#211a18',keeper:false},felipe:{name:'FELIPE',number:10,role:'Delantero de TEA United',portrait:'felipe.png',skin:'#d99a70',hair:'#211a18',keeper:false},miguel:{name:'MIGUEL',number:1,role:'Arquero de TEA United',portrait:'miguel.png',skin:'#d99a70',hair:'#211a18',keeper:true},lukas:{name:'LUKAS',number:7,role:'Jugador de TEA United',portrait:'lukas.png',skin:'#d99a70',hair:'#211a18',keeper:false},andres:{name:'ANDRÉS',number:22,role:'Jugador de TEA United',portrait:'andres.png',skin:'#d99a70',hair:'#211a18',keeper:false}};
+let selected='franco',player={...roster.franco},direction='center',round=0,goals=0,shotDone=false,shots=[],keeperLane='center',keeperY=0,anim=0;
+const canvas=$('pitch'),ctx=canvas.getContext('2d');
+function persist(){localStorage.setItem(storeKey,JSON.stringify(save));updateProgress()}
+function updateProgress(){let g=save.careerGoals||0;$('careerGoals').textContent=g;$('progressBar').style.width=Math.min(100,g)+'%';$('levelText').textContent=g>=100?'NIVEL 2 DESBLOQUEADO':' '+g+' / 100 PARA DESBLOQUEAR EL NIVEL 2';$('setupLevel').textContent=g>=100?'2':'1'}
+function selectPlayer(id){selected=id;if(id==='custom'){$('customizer').classList.remove('hidden');document.querySelectorAll('.player').forEach(b=>b.classList.toggle('selected',b.dataset.player===id));$('selectedDescription').textContent='Crea tu propio jugador';return}player={...roster[id]};$('customizer').classList.add('hidden');document.querySelectorAll('.player').forEach(b=>b.classList.toggle('selected',b.dataset.player===id));$('selectedDescription').textContent=player.role+' · Dorsal '+player.number}
+document.querySelectorAll('.player').forEach(b=>b.addEventListener('click',()=>selectPlayer(b.dataset.player)));
+$('closeCustom').onclick=()=>{$('customizer').classList.add('hidden');selectPlayer('franco')};$('saveCustom').onclick=()=>{let n=$('customName').value.trim();if(!n){alert('Escribe el nombre de tu jugador.');return}player={name:n.toUpperCase().slice(0,14),number:Math.max(0,Math.min(99,Number($('customNumber').value)||0)),role:'Jugador personalizado',portrait:null,skin:$('skin').value,hair:$('hair').value,keeper:false};selected='custom';$('selectedDescription').textContent=player.role+' · Dorsal '+player.number;$('customizer').classList.add('hidden');document.querySelectorAll('.player').forEach(b=>b.classList.toggle('selected',b.dataset.player==='custom'))};
+$('power').oninput=()=> $('powerValue').textContent=$('power').value+'%';document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{direction=b.dataset.dir;document.querySelectorAll('[data-dir]').forEach(x=>x.classList.toggle('active',x===b))});
+function show(id){['setup','game','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'})}
+$('startGame').onclick=()=>{if(selected==='custom'&&player.role!=='Jugador personalizado'){ $('customizer').classList.remove('hidden');return}round=0;goals=0;shots=[];shotDone=false;$('gamePlayerName').textContent=player.name+' #'+player.number;$('gameLevel').textContent=save.careerGoals>=100?'2':'1';$('roundGoals').textContent='0';$('roundScore').textContent='0 / 5';$('nextShot').classList.add('hidden');$('finishRound').classList.add('hidden');$('shoot').classList.remove('hidden');$('shotMessage').textContent='Cinco penales. ¡A marcar!';draw();show('game')};
+$('shoot').onclick=shoot;$('nextShot').onclick=()=>{round++;shotDone=false;$('roundScore').textContent=round+' / 5';$('nextShot').classList.add('hidden');$('shoot').classList.remove('hidden');$('canvasHint').textContent='ELIGE DÓNDE DISPARAR';$('shotMessage').textContent='Penal '+(round+1)+' de 5';draw()};$('finishRound').onclick=finish;$('backSetup').onclick=()=>show('setup');$('playAgain').onclick=()=>$('startGame').click();$('resultSetup').onclick=()=>show('setup');
+function shoot(){if(shotDone)return;shotDone=true;let power=Number($('power').value);let accuracy=Math.abs(power-72);let saveChance=0.19+(accuracy/100)*0.35;let initialLane=['left','center','right'][Math.floor(Math.random()*3)];let keeperGuess=Math.random()<.63?initialLane:['left','center','right'][Math.floor(Math.random()*3)];keeperLane=keeperGuess;let scored=!(keeperGuess===direction&&Math.random()<saveChance+0.18);if(power<30||power>96)scored=Math.random()>.5;shots.push(scored);if(scored){goals++;save.careerGoals++;persist();$('shotMessage').textContent='⚽ ¡GOOOOOOL! Buen disparo.'}else{$('shotMessage').textContent='🧤 ¡ATAJÓ EL ARQUERO! Intenta el próximo.'} $('roundGoals').textContent=goals;$('roundScore').textContent=(round+1)+' / 5';$('shoot').classList.add('hidden');$('canvasHint').textContent=scored?'¡GOL!':'¡ATAJADA!';$('nextShot').classList.toggle('hidden',round>=4);$('finishRound').classList.toggle('hidden',round<4);draw(scored);if(round>=4)$('finishRound').classList.remove('hidden')}
+function finish(){let unlocked=save.careerGoals>=100;$('finalGoals').textContent=goals;$('finalCareer').textContent=save.careerGoals;$('remaining').textContent=Math.max(0,100-save.careerGoals);$('resultDetail').textContent='Marcaste '+goals+' de 5 penales en esta tanda.';$('unlockNotice').classList.toggle('hidden',!unlocked);$('gameLevel').textContent=unlocked?'2':'1';show('result')}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}function line(x,y,x2,y2,c,w=2){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke()}
+function draw(scored=null){let pro=save.careerGoals>=100,W=900,H=520;ctx.clearRect(0,0,W,H);if(pro){rect(0,0,W,H,'#315d36');for(let y=0;y<H;y+=48)rect(0,y,W,24,y%96===0?'#376d3c':'#32643a');}else{rect(0,0,W,H,'#77716c');for(let y=0;y<H;y+=32)for(let x=0;x<W;x+=48)rect(x+(y%64?20:0),y,44,28,(x+y)%3?'#827b75':'#716a65');}
+// fences / stadium
+if(!pro){rect(0,0,W,120,'#394047');for(let x=0;x<W;x+=30)line(x,0,x,120,'#899096',1);for(let y=0;y<120;y+=20)line(0,y,W,y,'#899096',1);rect(0,112,W,12,'#4b4d50')}else{rect(0,0,W,110,'#25432e');for(let x=0;x<W;x+=90){rect(x,25,45,35,'#e9d8a8');rect(x+10,38,25,22,'#315d36')}}
+// field markings
+ctx.strokeStyle=pro?'#e5f0d8':'#e6ded2';ctx.lineWidth=4;ctx.strokeRect(70,135,760,350);ctx.beginPath();ctx.arc(450,350,115,Math.PI,0);ctx.stroke();line(70,420,830,420,pro?'#e5f0d8':'#e6ded2',3);
+// goal
+rect(292,125,316,13,'#e6e2d9');rect(292,125,10,120,'#e6e2d9');rect(598,125,10,120,'#e6e2d9');for(let x=310;x<600;x+=24)line(x,138,x,240,'#d4d0c8',1);for(let y=155;y<240;y+=20)line(302,y,598,y,'#d4d0c8',1);
+// goalkeeper, lane reacts
+let gx=keeperLane==='left'?365:keeperLane==='right'?535:450;drawPerson(gx,222,player.keeper?'#f2f0e8':'#1d8b49',player.keeper?'#b97850':'#d6a17d','#171313',.78,true,'1');
+// shooter and ball
+let shirt=player.keeper?'#f3eee5':'#a9142d';drawPerson(450,430,shirt,player.skin,player.hair,1,false,String(player.number));ctx.fillStyle='#f5f5ed';ctx.beginPath();ctx.arc(450,365,17,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#292929';ctx.lineWidth=3;ctx.stroke();line(438,355,460,375,'#333',2);line(462,355,440,375,'#333',2);
+// shot path
+if(scored!==null){let tx=direction==='left'?340:direction==='right'?560:450;let ty=190;ctx.strokeStyle=scored?'#f5d06a':'#efeeee';ctx.lineWidth=4;ctx.setLineDash([9,8]);ctx.beginPath();ctx.moveTo(450,365);ctx.lineTo(tx,ty);ctx.stroke();ctx.setLineDash([]);if(scored){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(tx,ty,10,0,7);ctx.fill()} }
+ctx.fillStyle='#fff';ctx.font='bold 16px Arial';ctx.fillText(pro?'CANCHA PROFESIONAL · NIVEL 2':'CANCHA URBANA · NIVEL 1',22,35);ctx.font='bold 14px Arial';ctx.fillText('GOLES HISTÓRICOS: '+save.careerGoals,22,58)}
+function drawPerson(x,y,shirt,skin,hair,scale=1,keeper=false,num='10'){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale); // pixel-art-ish character
+rect(-17,-60,34,34,skin);rect(-20,-66,40,12,hair);rect(-20,-58,7,17,hair);rect(13,-58,7,17,hair);rect(-9,-48,4,4,'#211');rect(6,-48,4,4,'#211');rect(-7,-32,14,4,'#7b4031');rect(-24,-26,48,48,shirt);rect(-31,-20,8,35,shirt);rect(23,-20,8,35,shirt);rect(-19,20,14,35,'#191719');rect(5,20,14,35,'#191719');rect(-23,53,20,9,'#eeeeea');rect(3,53,20,9,'#eeeeea');ctx.fillStyle='#f3d16e';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText(num,0,2);ctx.restore()}
+updateProgress();draw();
+})();

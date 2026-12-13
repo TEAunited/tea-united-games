@@ -1,55 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#650d20">
-  <title>TEA United Games</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#650d20">
+<title>Penales TEA | TEA United Games</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <header class="header">
-    <a class="brand" href="index.html">TEA <span>GAMES</span></a>
-    <a class="back-link" href="https://teaunited.github.io/TEA-United/">
-      VOLVER AL CLUB
-    </a>
-  </header>
-
-  <main>
-    <section class="hero">
-      <p class="eyebrow">EL ESPACIO DE JUEGOS OFICIAL</p>
-      <h1>TEA UNITED<br><span>GAMES</span></h1>
-      <p class="intro">
-        Compite, juega y demuestra lo que sabes hacer.
-        ¡Bienvenido a los juegos de TEA United!
-      </p>
-    </section>
-
-    <section class="games">
-      <div class="section-heading">
-        <p class="eyebrow">NUESTROS JUEGOS</p>
-        <h2>ELIGE TU DESAFÍO</h2>
-      </div>
-
-      <article class="game-card">
-        <div class="game-number">01</div>
-        <div class="game-info">
-          <p class="game-tag">FÚTBOL · HABILIDAD</p>
-          <h3>PENALES TEA</h3>
-          <p>Elige tu jugador, o personalízalo y demuestra tu puntería.</p>
-          <span class="coming-soon">PRÓXIMAMENTE</span>
-        </div>
-      </article>
-    </section>
-  </main>
-
-  <footer>
-    <p>TEA UNITED GAMES · 2026</p>
-    <p>UN SOLO CLUB. AHORA MUCHOS DESAFÍOS MÁS.</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
-</html>
+<header class="topbar"><a class="brand" href="index.html"><img src="escudo-tea.png" alt="Escudo TEA"><span>TEA <b>GAMES</b></span></a><a href="https://teaunited.github.io/TEA-United/" class="back">← VOLVER AL CLUB</a></header>
+<main class="wrap">
+<section class="intro"><p class="eyebrow">TEA UNITED GAMES PRESENTA</p><h1>PENALES <em>TEA</em></h1><p>Tu cancha. Tu equipo. Tu momento.</p><div class="progress"><span id="careerGoals">0</span><small>GOLES HISTÓRICOS</small><div class="track"><i id="progressBar"></i></div><small id="levelText">0 / 100 PARA DESBLOQUEAR EL NIVEL 2</small></div></section>
+<section id="setup" class="panel"><div class="section-title"><div><p class="eyebrow">ANTES DE SALIR A LA CANCHA</p><h2>ELIGE A TU JUGADOR</h2></div><span class="pill">NIVEL <b id="setupLevel">1</b></span></div>
+<div id="players" class="players">
+<button class="player selected" data-player="franco"><img src="franco.png" alt="Franco"><strong>FRANCO</strong><small>#9</small></button>
+<button class="player" data-player="felipe"><img src="felipe.png" alt="Felipe"><strong>FELIPE</strong><small>#10</small></button>
+<button class="player" data-player="miguel"><img src="miguel.png" alt="Miguel"><strong>MIGUEL</strong><small>#1 · ARQUERO</small></button>
+<button class="player" data-player="lukas"><img src="lukas.png" alt="Lukas"><strong>LUKAS</strong><small>#7</small></button>
+<button class="player" data-player="andres"><img src="andres.png" alt="Andrés"><strong>ANDRÉS</strong><small>#22</small></button>
+<button class="player custom" data-player="custom"><div class="plus">＋</div><strong>CREAR JUGADOR</strong><small>PERSONALIZADO</small></button>
+</div>
+<div id="customizer" class="customizer hidden"><div class="custom-head"><h3>PERSONALIZA TU JUGADOR</h3><button id="closeCustom" class="text-btn">CERRAR ×</button></div><div class="custom-grid"><label>Nombre<input id="customName" maxlength="14" placeholder="Tu nombre"></label><label>Dorsal<input id="customNumber" type="number" min="0" max="99" value="10"></label><label>Tono de piel<select id="skin"><option value="#f2c7a5">Claro</option><option value="#d99a70">Medio claro</option><option value="#b97850">Medio</option><option value="#875638">Moreno</option><option value="#593923">Oscuro</option></select></label><label>Cabello<select id="hair"><option value="#211a18">Negro</option><option value="#593923">Castaño oscuro</option><option value="#a66b32">Castaño claro</option><option value="#d8b66b">Rubio</option><option value="#a6a6a6">Gris</option></select></label></div><button id="saveCustom" class="gold-btn">USAR MI JUGADOR</button></div>
+<div class="setup-bottom"><p id="selectedDescription">Delantero de TEA United · Dorsal 9</p><button id="startGame" class="gold-btn big">IR A LOS PENALES <span>→</span></button></div></section>
+<section id="game" class="panel hidden"><div class="game-head"><div><p class="eyebrow">CANCHA URBANA · NIVEL <span id="gameLevel">1</span></p><h2 id="gamePlayerName">FRANCO #9</h2></div><div class="score"><small>RONDA</small><strong id="roundScore">0 / 5</strong><small>GOLES <b id="roundGoals">0</b></small></div></div>
+<div class="pitch-wrap"><canvas id="pitch" width="900" height="520" aria-label="Cancha de penales 2D"></canvas><div class="canvas-hint" id="canvasHint">ELIGE DÓNDE DISPARAR</div></div>
+<div class="controls"><div class="directions"><span>DIRIGE TU DISPARO</span><div class="direction-buttons"><button data-dir="left">↖ IZQUIERDA</button><button data-dir="center" class="active">↑ CENTRO</button><button data-dir="right">↗ DERECHA</button></div></div><div class="power"><label for="power">POTENCIA <b id="powerValue">70%</b></label><input id="power" type="range" min="20" max="100" value="70"><button id="shoot" class="gold-btn big">¡DISPARAR!</button></div></div>
+<div id="shotMessage" class="shot-message" aria-live="polite">Cinco penales. ¡A marcar!</div><div class="game-actions"><button id="nextShot" class="gold-btn hidden">SIGUIENTE PENAL →</button><button id="finishRound" class="outline-btn hidden">VER RESULTADO</button><button id="backSetup" class="text-btn">CAMBIAR JUGADOR</button></div></section>
+<section id="result" class="panel hidden"><p class="eyebrow">FIN DE LA TANDA</p><h2>¡BUEN DESAFÍO!</h2><div class="result-score"><strong id="finalGoals">0</strong><span>/ 5 GOLES</span></div><p id="resultDetail">Has sumado goles a tu récord histórico.</p><div class="record-box"><span>GOLES HISTÓRICOS DEL CLUB</span><strong id="finalCareer">0</strong><small>FALTAN <b id="remaining">100</b> PARA EL NIVEL 2</small></div><div id="unlockNotice" class="unlock hidden"><span>★</span><h3>¡NIVEL 2 DESBLOQUEADO!</h3><p>Ya puedes jugar en la cancha profesional de césped.</p></div><div class="result-actions"><button id="playAgain" class="gold-btn big">JUGAR OTRA VEZ</button><button id="resultSetup" class="outline-btn">MENÚ DE JUGADORES</button></div></section>
+<footer>TEA UNITED GAMES <span>·</span> PENALES TEA <span>·</span> 2026</footer>
+</main><script src="script.js"></script></body></html>
