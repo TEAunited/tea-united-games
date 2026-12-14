@@ -1,35 +1,22 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#650d20">
-<title>Carrera TEA | TEA United Games</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="games.css">
-</head>
-<body>
-<header class="topbar"><a class="brand" href="index.html"><img src="escudo-tea.png" alt="Escudo TEA United"><span>TEA <b>UNITED GAMES</b></span></a><a class="back" href="index.html">← MENÚ DE JUEGOS</a></header>
-<main class="app career">
-<section id="pick" class="screen">
-  <span class="eyebrow">CARRERA TEA</span><h2>ELIGE A TU JUGADOR</h2>
-  <p id="best" class="lead"></p>
-  <div class="player-grid">
-    <button type="button" class="player-card" data-p="franco"><img src="franco-sprite.png" alt="Franco"><b>FRANCO</b><small>#9</small></button>
-    <button type="button" class="player-card" data-p="felipe"><img src="felipe-sprite.png" alt="Felipe"><b>FELIPE</b><small>#10</small></button>
-    <button type="button" class="player-card" data-p="miguel"><img src="miguel-sprite.png" alt="Miguel"><b>MIGUEL</b><small>#1 · ARQUERO</small></button>
-    <button type="button" class="player-card" data-p="lukas"><img src="lukas-sprite.png" alt="Lukas"><b>LUKAS</b><small>#7</small></button>
-    <button type="button" class="player-card" data-p="andres"><img src="andres-sprite.png" alt="Andrés"><b>ANDRÉS</b><small>#22</small></button>
-  </div>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#650d20"><title>Modo Carrera | TEA United Games</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="games.css"></head>
+<body><header class="topbar"><a class="brand" href="index.html"><img src="escudo-tea.png" alt="Escudo TEA United"><span>TEA <b>UNITED GAMES</b></span></a><a class="back" href="index.html">← MENÚ DE JUEGOS</a></header>
+<main class="app career-app">
+<section id="create" class="career-screen">
+ <div class="career-hero"><div><span class="eyebrow">MODO CARRERA · 25 TEMPORADAS</span><h1>CONSTRUYE <em>TU LEYENDA</em></h1><p>Empieza desde abajo. Gánate un lugar en TEA United y llega al fútbol profesional.</p></div><div class="hero-ball">⚽</div></div>
+ <div class="create-layout"><div class="career-panel create-panel"><div class="panel-heading"><span class="step-tag">01 / TU IDENTIDAD</span><h2>Crea a tu futbolista</h2><p>Solo tú decides quién empieza esta historia.</p></div>
+ <div class="form-grid"><label class="wide">Nombre del jugador<input id="playerName" maxlength="22" placeholder="Ej. Mateo González" autocomplete="off"></label><label>Dorsal<input id="playerNumber" type="number" min="1" max="99" value="10"></label><label>Edad inicial<select id="playerAge"><option value="16">16 años</option><option value="17" selected>17 años</option><option value="18">18 años</option><option value="19">19 años</option><option value="20">20 años</option><option value="21">21 años</option></select></label><label>Posición<select id="playerPosition"><option value="DC">Delantero centro</option><option value="EI">Extremo izquierdo</option><option value="ED">Extremo derecho</option><option value="MCO">Mediapunta</option><option value="MC" selected>Centrocampista</option><option value="MCD">Pivote defensivo</option><option value="LI">Lateral izquierdo</option><option value="LD">Lateral derecho</option><option value="DFC">Defensa central</option><option value="POR">Portero</option></select></label><label>Nacionalidad<select id="playerNation"><option value="Chile">Chile</option><option value="Argentina">Argentina</option><option value="Uruguay">Uruguay</option><option value="Brasil">Brasil</option><option value="Colombia">Colombia</option><option value="Perú">Perú</option><option value="Bolivia">Bolivia</option><option value="Paraguay">Paraguay</option><option value="Ecuador">Ecuador</option><option value="Venezuela">Venezuela</option><option value="España">España</option><option value="Francia">Francia</option><option value="Inglaterra">Inglaterra</option><option value="Portugal">Portugal</option><option value="Alemania">Alemania</option><option value="Italia">Italia</option><option value="México">México</option><option value="Estados Unidos">Estados Unidos</option><option value="Otra">Otra</option></select></label></div>
+ <div class="origin-note"><span>PRIMER CONTRATO</span><strong>TEA UNITED</strong><small>Club semiprofesional · Chile</small></div><button id="createCareer" class="gold-btn jumbo career-start">COMENZAR MI CARRERA <b>➜</b></button></div>
+ <aside class="career-panel preview-panel"><span class="eyebrow">FICHA DEL JUGADOR</span><div class="avatar-stage"><div class="avatar-glow"></div><div class="avatar-shirt" id="avatar-shirt">10</div></div><h2 id="previewName">TU JUGADOR</h2><div class="preview-meta"><span id="previewNation">🇨🇱 CHILE</span><span id="previewPosition">MC · CENTROCAMPISTA</span></div><div class="preview-rating"><strong>52</strong><span>MEDIA INICIAL</span></div><p>Tu potencial crecerá con los entrenamientos, el rendimiento y las decisiones de cada temporada.</p></aside></div>
 </section>
-<section id="play" class="screen hidden">
-  <span class="eyebrow" id="seasonLabel"></span>
-  <div class="stat-bar"><div><strong id="sGoals">0</strong><span id="goalsName">GOLES</span></div><div><strong id="sAss">0</strong><span>ASISTENCIAS</span></div><div><strong id="sForm">0</strong><span>FORMA</span></div><div><strong id="sRep">0</strong><span>FAMA</span></div></div>
-  <div class="event" id="eventBox"><h2 id="eventText"></h2><div class="choices" id="choices"></div></div>
-  <div id="seasonBox" class="hidden"><ul class="season-result" id="seasonResult"></ul><button type="button" id="nextSeason" class="gold-btn jumbo">SIGUIENTE TEMPORADA ➜</button></div>
+<section id="career" class="career-screen hidden">
+ <div class="career-topline"><div><span class="eyebrow" id="seasonEyebrow">TEMPORADA 1 / 25</span><h1 id="careerHeadline">TU PRIMER AÑO</h1><p id="careerSubline">El camino empieza aquí.</p></div><div class="age-chip"><strong id="ageValue">17</strong><span>AÑOS</span></div></div>
+ <div class="career-dashboard"><div class="career-panel player-summary"><div class="summary-avatar"><div class="avatar-shirt small-shirt" id="shirtNumber">10</div></div><div class="summary-info"><h2 id="summaryName">JUGADOR</h2><p id="summaryRole">MC · Chile</p><strong id="summaryClub">TEA UNITED</strong><small id="summaryLeague">CHILE · SEMIPRO</small></div><div class="overall"><strong id="overallValue">52</strong><span>MEDIA</span></div></div>
+ <div class="career-stats"><div><strong id="statApps">0</strong><span>PARTIDOS</span></div><div><strong id="statGoals">0</strong><span>GOLES</span></div><div><strong id="statAssists">0</strong><span>ASISTENCIAS</span></div><div><strong id="statTrophies">0</strong><span>TÍTULOS</span></div><div><strong id="statValue">€0K</strong><span>VALOR</span></div></div></div>
+ <div class="career-main-grid"><div class="career-panel season-panel"><div class="section-head"><div><span class="eyebrow">CENTRO DE TEMPORADA</span><h2 id="phaseTitle">La pretemporada</h2></div><span class="live-pill">● EN CURSO</span></div><div class="season-progress"><div id="seasonProgressBar"></div></div><p id="phaseDescription" class="phase-copy">El cuerpo técnico quiere conocerte.</p><div id="eventChoices" class="event-choices"></div><div id="seasonOutcome" class="season-outcome hidden"></div><button id="continueSeason" class="gold-btn jumbo hidden">CONTINUAR TEMPORADA ➜</button></div>
+ <aside class="career-panel attribute-panel"><span class="eyebrow">DESARROLLO DEL JUGADOR</span><h2>Atributos</h2><div id="attributeList" class="attribute-list"></div><div class="potential-line"><span>Potencial</span><strong id="potentialValue">78</strong></div></aside></div>
+ <div class="career-panel club-panel"><div><span class="eyebrow">TU SITUACIÓN</span><h2>Mercado y trayectoria</h2><p id="clubStatus">Eres una apuesta joven del TEA United.</p></div><div id="offerArea" class="offer-area"><span class="offer-lock">Las ofertas llegarán cuando tu rendimiento y edad lo permitan.</span></div></div>
+ <div class="career-panel history-panel"><div class="section-head"><div><span class="eyebrow">TU HISTORIAL</span><h2>Trayectoria profesional</h2></div><span id="careerYears">0 / 25 temporadas</span></div><div id="historyList" class="history-list"><p>Tu historia todavía no ha comenzado.</p></div></div>
 </section>
-<section id="final" class="screen hidden">
-  <span class="eyebrow">FIN DE LA CARRERA</span><h2 id="finalTitle"></h2>
-  <div class="stat-bar"><div><strong id="fGoals">0</strong><span id="fGoalsName">GOLES</span></div><div><strong id="fAss">0</strong><span>ASISTENCIAS</span></div><div><strong id="fAw">0</strong><span>PREMIOS</span></div><div><strong id="fBest">0</strong><span>MEJOR CARRERA</span></div></div>
-  <ul class="final-list" id="awardList"></ul>
-  <button type="button" id="again" class="gold-btn jumbo">NUEVA CARRERA</button>
-</section>
-</main>
-<script src="carrera.js"></script>
-</body></html>
+<section id="retired" class="career-screen hidden"><div class="retirement-card"><span class="eyebrow">FIN DE UNA ERA</span><h1 id="retireTitle">UNA LEYENDA</h1><p id="retireText"></p><div class="retire-stats"><div><strong id="retireApps">0</strong><span>PARTIDOS</span></div><div><strong id="retireGoals">0</strong><span>GOLES</span></div><div><strong id="retireAssists">0</strong><span>ASISTENCIAS</span></div><div><strong id="retireTitles">0</strong><span>TÍTULOS</span></div></div><div id="retireHistory" class="retire-history"></div><button id="newCareer" class="gold-btn jumbo">CREAR OTRA CARRERA</button></div></section>
+</main><script src="carrera.js"></script></body></html>
