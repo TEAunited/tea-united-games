@@ -2,38 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#650d20">
-<title>Penales TEA | TEA United Games</title><link rel="stylesheet" href="style.css">
+<title>TEA United Games</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="games.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#home" id="brandHome"><img src="escudo-tea.png" alt="Escudo TEA United"><span>TEA <b>UNITED GAMES</b></span></a><a class="back" href="https://teaunited.github.io/TEA-United/">← VOLVER AL CLUB</a></header>
+<header class="topbar"><a class="brand" href="index.html"><img src="escudo-tea.png" alt="Escudo TEA United"><span>TEA <b>UNITED GAMES</b></span></a><a class="back" href="https://teaunited.github.io/TEA-United/">← VOLVER AL CLUB</a></header>
 <main class="app">
-<section id="home" class="screen home-screen">
-  <div class="hero-mark"><img src="escudo-tea.png" alt="TEA United"><span>EL PORTAL DE MINIJUEGOS</span></div>
-  <h1>PENALES <em>TEA</em></h1><p class="lead">De la cancha del barrio a los grandes estadios.</p>
-  <div class="home-panel"><div><span class="eyebrow">DESAFÍO DISPONIBLE</span><h2>¿ESTÁS LISTO PARA EL PENAL?</h2><p>Elige a tu jugador, apunta, controla la potencia y convierte cada disparo en historia.</p><button type="button" id="goSelect" class="gold-btn jumbo">ENTRAR A JUGAR <b>➜</b></button></div><div class="home-illustration"><div class="home-goal"></div><div class="home-ball">⚽</div><div class="home-light"></div></div></div>
-  <div class="home-stats"><div><strong id="homeGoals">0</strong><span>GOLES HISTÓRICOS</span></div><div><strong id="homeLevel">1</strong><span>NIVEL ACTUAL</span></div><div><strong>5</strong><span>ESTADIOS</span></div></div>
+<section class="screen menu-screen">
+  <h1 class="menu-title">ELIGE UN JUEGO</h1>
+  <div class="game-list">
+    <a class="game-tile" href="penales.html"><span class="eyebrow">ARCADE</span><h2>Penales TEA</h2><p>Elige a tu jugador, apunta y desbloquea estadios a punta de goles.</p></a>
+    <a class="game-tile" href="carrera.html"><span class="eyebrow">MODO CARRERA</span><h2>Carrera TEA</h2><p>Vive 8 temporadas con un jugador del club. Cada decisión cambia tu historia.</p></a>
+  </div>
 </section>
-<section id="select" class="screen hidden">
-  <button type="button" class="back-button" data-back="home">← MENÚ PRINCIPAL</button>
-  <div class="select-heading"><div><span class="eyebrow">PENALES TEA · PREVIA</span><h2>ELIGE A TU JUGADOR</h2><p>Representa al plantel o crea tu propio futbolista.</p></div><div class="level-pill">TU NIVEL <b id="selectLevel">1</b></div></div>
-  <div class="select-layout"><div class="roster-panel"><div class="player-grid">
-    <button type="button" class="player-card selected" data-player="franco"><img src="franco-sprite.png" alt="Franco"><b>FRANCO</b><small>#9</small></button>
-    <button type="button" class="player-card" data-player="felipe"><img src="felipe-sprite.png" alt="Felipe"><b>FELIPE</b><small>#10</small></button>
-    <button type="button" class="player-card" data-player="miguel"><img src="miguel-sprite.png" alt="Miguel"><b>MIGUEL</b><small>#1 · ARQUERO</small></button>
-    <button type="button" class="player-card" data-player="lukas"><img src="lukas-sprite.png" alt="Lukas"><b>LUKAS</b><small>#7</small></button>
-    <button type="button" class="player-card" data-player="andres"><img src="andres-sprite.png" alt="Andrés"><b>ANDRÉS</b><small>#22</small></button>
-    <button type="button" class="player-card create-card" data-player="custom"><span class="plus">＋</span><b>CREAR JUGADOR</b><small>PERSONALIZADO</small></button>
-  </div></div>
-  <aside class="customizer"><div class="custom-top"><h3>O PERSONALIZA TU JUGADOR</h3><span>VISTA PREVIA 2D</span></div><div class="custom-content"><div class="custom-preview"><canvas id="customPreview" width="128" height="224"></canvas></div><div class="custom-fields"><label>Nombre<input id="customName" maxlength="14" placeholder="Tu nombre"></label><label>Dorsal<div class="number-control"><button id="numberDown" type="button">−</button><b id="numberShown">10</b><button id="numberUp" type="button">＋</button></div></label><label>Tono de piel<div class="swatches" id="skinSwatches"><button type="button" class="swatch active" data-skin="#f0c5a3" style="--sw:#f0c5a3" aria-label="Claro"></button><button type="button" class="swatch" data-skin="#d99a70" style="--sw:#d99a70" aria-label="Medio claro"></button><button type="button" class="swatch" data-skin="#b97850" style="--sw:#b97850" aria-label="Medio"></button><button type="button" class="swatch" data-skin="#875638" style="--sw:#875638" aria-label="Moreno"></button><button type="button" class="swatch" data-skin="#593923" style="--sw:#593923" aria-label="Oscuro"></button></div></label><label>Cabello<div class="swatches" id="hairSwatches"><button type="button" class="swatch active" data-hair="#211a18" style="--sw:#211a18" aria-label="Negro"></button><button type="button" class="swatch" data-hair="#593923" style="--sw:#593923" aria-label="Castaño"></button><button type="button" class="swatch" data-hair="#a66b32" style="--sw:#a66b32" aria-label="Castaño claro"></button><button type="button" class="swatch" data-hair="#d8b66b" style="--sw:#d8b66b" aria-label="Rubio"></button><button type="button" class="swatch" data-hair="#a6a6a6" style="--sw:#a6a6a6" aria-label="Gris"></button></div></label><button type="button" id="saveCustom" class="gold-btn">GUARDAR PERSONALIZADO</button></div></div></aside></div>
-  <div class="select-bottom"><p id="selectedDescription" aria-live="polite">Franco · Delantero · #9</p><button type="button" id="startGame" class="gold-btn jumbo">CONTINUAR <b>➜</b></button></div>
-</section>
-<section id="game" class="screen game-screen hidden">
-  <div class="game-toolbar"><button type="button" class="back-button" id="quitGame">← SALIR</button><div class="game-player"><span class="eyebrow">PENALES TEA</span><b id="gamePlayer">FRANCO #9</b></div><div class="game-score"><span>PENAL <b id="shotCount">1 / 5</b></span><span>GOLES <b id="roundGoals">0</b></span></div><button type="button" id="fullscreen" class="icon-btn" aria-label="Pantalla completa">⛶</button></div>
-  <div class="stadium-strip"><span id="pitchLabel">NIVEL 1 · CANCHA DE BARRIO</span><span>HISTÓRICO: <b id="gameCareer">0</b> GOLES</span></div>
-  <div class="pitch-wrap"><canvas id="pitch" width="1200" height="680" aria-label="Cancha 2D de penales"></canvas><div class="pitch-vignette"></div><div id="goalFlash" class="goal-flash"></div></div>
-  <div class="game-controls"><div class="aim-control"><span class="control-label">ELIGE DÓNDE DISPARAR</span><div class="aim-buttons"><button type="button" data-dir="left">↖ IZQUIERDA</button><button type="button" data-dir="center" class="active">↑ CENTRO</button><button type="button" data-dir="right">↗ DERECHA</button></div></div><div class="power-control"><label class="control-label" for="power">POTENCIA <b id="powerValue">70%</b></label><input id="power" type="range" min="25" max="100" value="70"><button type="button" id="shoot" class="gold-btn shoot-btn">¡DISPARAR!</button></div></div>
-  <p id="shotMessage" class="shot-message" aria-live="polite">Elige dirección y potencia. ¡Vamos!</p><div class="game-actions"><button type="button" id="nextShot" class="gold-btn hidden">SIGUIENTE PENAL →</button><button type="button" id="finishRound" class="gold-btn hidden">VER RESULTADO</button></div>
-</section>
-<section id="result" class="screen result-screen hidden"><button type="button" class="back-button" data-back="home">← MENÚ PRINCIPAL</button><span class="eyebrow">FIN DE LA TANDA</span><h2>¡BUEN DESAFÍO!</h2><div class="result-score"><strong id="finalGoals">0</strong><span>/ 5 GOLES</span></div><p id="resultDetail"></p><div class="career-card"><span>GOLES HISTÓRICOS</span><strong id="finalCareer">0</strong><small id="remaining">FALTAN 50 GOLES PARA EL NIVEL 2</small></div><div id="unlockNotice" class="unlock hidden"><h3>★ ¡NUEVO ESTADIO DESBLOQUEADO! ★</h3><b id="unlockName">CANCHA ANFA</b><p id="unlockText">¡Tu carrera sigue creciendo!</p></div><div class="result-actions"><button type="button" id="playAgain" class="gold-btn jumbo">JUGAR OTRA TANDA</button><button type="button" id="resultHome" class="outline-btn">MENÚ PRINCIPAL</button></div></section>
 <footer>TEA UNITED GAMES <span>·</span> HECHO PARA EL CLUB</footer>
-</main><script src="script.js"></script></body></html>
+</main></body></html>

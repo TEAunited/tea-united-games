@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#650d20">
+<title>Carrera TEA | TEA United Games</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="games.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><img src="escudo-tea.png" alt="Escudo TEA United"><span>TEA <b>UNITED GAMES</b></span></a><a class="back" href="index.html">← MENÚ DE JUEGOS</a></header>
+<main class="app career">
+<section id="pick" class="screen">
+  <span class="eyebrow">CARRERA TEA</span><h2>ELIGE A TU JUGADOR</h2>
+  <p id="best" class="lead"></p>
+  <div class="player-grid">
+    <button type="button" class="player-card" data-p="franco"><img src="franco-sprite.png" alt="Franco"><b>FRANCO</b><small>#9</small></button>
+    <button type="button" class="player-card" data-p="felipe"><img src="felipe-sprite.png" alt="Felipe"><b>FELIPE</b><small>#10</small></button>
+    <button type="button" class="player-card" data-p="miguel"><img src="miguel-sprite.png" alt="Miguel"><b>MIGUEL</b><small>#1 · ARQUERO</small></button>
+    <button type="button" class="player-card" data-p="lukas"><img src="lukas-sprite.png" alt="Lukas"><b>LUKAS</b><small>#7</small></button>
+    <button type="button" class="player-card" data-p="andres"><img src="andres-sprite.png" alt="Andrés"><b>ANDRÉS</b><small>#22</small></button>
+  </div>
+</section>
+<section id="play" class="screen hidden">
+  <span class="eyebrow" id="seasonLabel"></span>
+  <div class="stat-bar"><div><strong id="sGoals">0</strong><span id="goalsName">GOLES</span></div><div><strong id="sAss">0</strong><span>ASISTENCIAS</span></div><div><strong id="sForm">0</strong><span>FORMA</span></div><div><strong id="sRep">0</strong><span>FAMA</span></div></div>
+  <div class="event" id="eventBox"><h2 id="eventText"></h2><div class="choices" id="choices"></div></div>
+  <div id="seasonBox" class="hidden"><ul class="season-result" id="seasonResult"></ul><button type="button" id="nextSeason" class="gold-btn jumbo">SIGUIENTE TEMPORADA ➜</button></div>
+</section>
+<section id="final" class="screen hidden">
+  <span class="eyebrow">FIN DE LA CARRERA</span><h2 id="finalTitle"></h2>
+  <div class="stat-bar"><div><strong id="fGoals">0</strong><span id="fGoalsName">GOLES</span></div><div><strong id="fAss">0</strong><span>ASISTENCIAS</span></div><div><strong id="fAw">0</strong><span>PREMIOS</span></div><div><strong id="fBest">0</strong><span>MEJOR CARRERA</span></div></div>
+  <ul class="final-list" id="awardList"></ul>
+  <button type="button" id="again" class="gold-btn jumbo">NUEVA CARRERA</button>
+</section>
+</main>
+<script src="carrera.js"></script>
+</body></html>

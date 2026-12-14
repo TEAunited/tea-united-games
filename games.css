@@ -1,0 +1,13 @@
+.menu-screen,.career{max-width:760px;margin:auto;padding:20px 0}
+.menu-title{font-size:clamp(30px,6vw,52px);font-style:italic;margin:10px 0 22px}
+.game-list{display:grid;gap:16px}
+.game-tile{display:block;padding:22px;border:1px solid #ffffff30;border-left:5px solid var(--gold);border-radius:12px;background:linear-gradient(110deg,#6b1026ee,#310a17ee);color:var(--cream);text-decoration:none}
+.game-tile h2{margin:8px 0;font-size:26px}.game-tile p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.game-tile:hover{border-color:#ffdb68}
+.stat-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;padding:12px;border:1px solid #ffffff22;border-radius:10px;background:#ffffff0b;text-align:center}
+.stat-bar strong{display:block;font-size:24px;color:var(--gold)}.stat-bar span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.event{padding:20px;border:1px solid #ffffff28;border-radius:12px;background:linear-gradient(145deg,#640f25,#330a17)}
+.event h2{margin:6px 0 16px;font-size:20px;line-height:1.35}
+.choices{display:grid;gap:10px}.choices .gold-btn{text-align:left}
+.season-result{margin:14px 0;line-height:1.6}.season-result li{margin-left:18px}
+.final-list{margin:12px 0;padding-left:18px;line-height:1.7}
